@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <title>UniVerse LMS | Official University Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at 10% 20%, #0f172a 0%, #020617 90%);
+            min-height: 100vh; display: flex; align-items: center; justify-content: center; color: #f8fafc; overflow-x: hidden;
+        }
+        .glow-circle-1 { position: fixed; width: 400px; height: 400px; border-radius: 50%; background: rgba(56, 189, 248, 0.12); filter: blur(100px); top: -100px; left: -100px; z-index: 0; }
+        .glow-circle-2 { position: fixed; width: 400px; height: 400px; border-radius: 50%; background: rgba(99, 102, 241, 0.12); filter: blur(100px); bottom: -100px; right: -100px; z-index: 0; }
+        .login-container { position: relative; z-index: 1; max-width: 950px; width: 100%; }
+        .glass-card { background: rgba(30, 41, 59, 0.75); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 24px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7); overflow: hidden; }
+        .brand-side { background: linear-gradient(135deg, rgba(37, 99, 235, 0.2) 0%, rgba(15, 23, 42, 0.9) 100%); border-right: 1px solid rgba(255, 255, 255, 0.08); padding: 3.5rem 3rem; }
+        .form-control { background-color: rgba(15, 23, 42, 0.8); border: 1px solid #334155; color: #fff; padding: 0.75rem 1rem; border-radius: 12px; }
+        .form-control:focus { background-color: #0f172a; border-color: #38bdf8; color: #fff; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2); }
+        .btn-gradient { background: linear-gradient(135deg, #38bdf8 0%, #6366f1 100%); border: none; color: #fff; font-weight: 700; border-radius: 12px; padding: 0.8rem; transition: all 0.2s ease; }
+        .btn-gradient:hover { opacity: 0.92; transform: translateY(-2px); color: #fff; }
+    </style>
+</head>
+<body>
+<div class="glow-circle-1"></div>
+<div class="glow-circle-2"></div>
+
+<div class="container login-container p-3">
+    <div class="glass-card">
+        <div class="row g-0">
+            <div class="col-lg-6 brand-side d-flex flex-column justify-content-between">
+                <div>
+                    <h2 class="fw-bold mb-3 mt-2">Online University Course Management</h2>
+                    <p class="text-secondary small mb-4">A unified enterprise academic platform connecting Students, Faculty Instructors, and System Administrators with secure role-based control.</p>
+                    
+                    <div class="d-flex flex-column gap-3 mt-4">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="p-2 rounded-3 bg-info bg-opacity-10 text-info"><i class="fa-solid fa-shield-halved fa-lg"></i></div>
+                            <div><h6 class="mb-0 fw-semibold small">Secure Role-Based Access</h6><small class="text-secondary">Dedicated isolated portals for each user level</small></div>
+                        </div>
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="p-2 rounded-3 bg-success bg-opacity-10 text-success"><i class="fa-solid fa-book-bookmark fa-lg"></i></div>
+                            <div><h6 class="mb-0 fw-semibold small">Protected Digital Library</h6><small class="text-secondary">View-only course materials with download prevention</small></div>
+                        </div>
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="p-2 rounded-3 bg-warning bg-opacity-10 text-warning"><i class="fa-solid fa-square-poll-vertical fa-lg"></i></div>
+                            <div><h6 class="mb-0 fw-semibold small">Automated Grading Workflow</h6><small class="text-secondary">Instant submissions review, scores & feedback</small></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-5 pt-3 border-top border-secondary border-opacity-25 small text-secondary">
+                    &copy; 2026 University Academic System. All Rights Reserved.
+                </div>
+            </div>
+
+            <div class="col-lg-6 p-4 p-md-5 d-flex flex-column justify-content-center">
+                <div class="mb-4">
+                    <h4 class="fw-bold mb-1">Sign In to Portal</h4>
+                    <p class="text-secondary small">Enter your university credentials to access your dashboard</p>
+                </div>
+
+                {% if error %}
+                <div class="alert alert-danger bg-danger bg-opacity-10 border-danger text-danger py-2 small rounded-3 mb-3">
+                    <i class="fa-solid fa-triangle-exclamation me-1"></i> {{ error }}
+                </div>
+                {% endif %}
+
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold text-secondary">University ID or Email</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-dark border-secondary text-secondary"><i class="fa-regular fa-id-card"></i></span>
+                            <input type="text" name="email" class="form-control" required placeholder="e.g. 2023030073 or ID@uni.edu">
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label small fw-semibold text-secondary">Password</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-dark border-secondary text-secondary"><i class="fa-solid fa-lock"></i></span>
+                            <input type="password" name="password" class="form-control" required placeholder="••••••••">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-gradient w-100 shadow py-2">
+                        <i class="fa-solid fa-arrow-right-to-bracket me-2"></i> Authenticate & Login
+                    </button>
+                </form>
+
+                <div class="mt-4 pt-3 border-top border-secondary border-opacity-25 small text-secondary text-center">
+                    Forgot your credentials? Contact the <a href="#" class="text-info text-decoration-none">University IT Helpdesk</a>.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
